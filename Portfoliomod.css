@@ -1,0 +1,887 @@
+:root {
+    --gold: #FFD700; /* Gold color for accents */
+    --black: #000000; /* Black background */
+    --dark-black: #1a1a1a; /* Slightly lighter black for depth */
+    --light-gold: #FFF8DC; /* Light gold for hover effects */
+    --white: #FFFFFF; /* White for contrast */
+}
+
+/* Light mode styles */
+.light-mode {
+    --black: #FFFFFF; /* White background */
+    --dark-black: #f0f0f0; /* Light gray for depth */
+    --light-gold: #b89f58; /* Keep gold color */
+    color: var(--black);
+    background-color: var(--white);
+}
+
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px; /* Adjusted padding */
+    background-color: var(--black); /* Solid black for a classy look */
+    color: var(--gold); /* Gold text for elegance */
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    transition: background-color 0.3s ease;
+    font-family: 'Playfair Display', serif; /* Elegant serif font */
+    border: 2px solid var(--gold); /* Golden outline */
+    border-radius: 8px; /* Rounded corners for a classy touch */
+    overflow: hidden; /* Prevent content overflow */
+}
+
+header:hover {
+    background-color: rgba(26, 26, 26, 0.9); /* Darker on hover */
+    border-color: var(--light-gold); /* Lighter gold on hover */
+}
+
+h3 {
+    text-align: center;
+    font-size: 20px; /* Adjusted font size */
+    margin: 5px 0; /* Reduced margins */
+    font-family: 'Playfair Display', serif; /* Elegant serif font for h3 */
+    color: var(--gold);
+}
+
+h1#Name {
+    margin: 0;
+    font-size: 28px; /* Slightly smaller font size */
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(255, 215, 0, 0.7); /* Gold shadow */
+}
+
+nav {
+    display: flex; /* Use flexbox for navigation */
+    align-items: center;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 20px; /* Adjusted gap for spacing */
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--gold); /* Gold link color */
+    font-size: 18px; /* Adjusted font size */
+    font-weight: 600; /* Bolder font */
+    transition: color 0.3s ease;
+    font-family: 'Playfair Display', serif; /* Elegant serif font for links */
+}
+
+nav ul li a:hover {
+    color: var(--light-gold); /* Lighter gold on hover */
+    text-shadow: 1px 1px 3px rgba(255, 215, 0, 0.7); /* Gold shadow on hover */
+}
+
+#blackandwhite {
+    display: flex;
+    align-items: center;
+    margin-right: 20px; /* Reduced margin */
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    margin-left: 10px;
+    transition: transform 0.3s ease;
+}
+
+.social-icon:hover {
+    transform: scale(1.1);
+}
+
+
+
+
+
+
+/* Mobile styles */
+.menu-toggle {
+    display: none; /* Hide the menu toggle by default */
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 28px; /* Increased font size for visibility */
+    color: var(--gold); /* Gold color for elegance */
+}
+
+.menu-icon {
+    width: 35px; /* Slightly wider for a more substantial look */
+    height: 4px; /* Thicker lines */
+    background-color: var(--gold); /* Gold color for elegance */
+    display: block;
+    position: relative;
+}
+
+.menu-icon::before,
+.menu-icon::after {
+    content: '';
+    position: absolute;
+    width: 35px; /* Match width */
+    height: 4px; /* Match height */
+    background-color: var(--gold); /* Gold color for the top and bottom lines */
+}
+
+.menu-icon::before {
+    top: -10px; /* Adjusted spacing for visual balance */
+}
+
+.menu-icon::after {
+    top: 10px; /* Adjusted spacing for visual balance */
+}
+
+.menu {
+    display: flex; /* Ensure nav is flexbox */
+}
+
+.menu ul {
+    display: flex; /* Flex items inside menu */
+    gap: 40px; /* Increased gap for spacing */
+}
+
+.menu ul li a {
+    text-decoration: none;
+    color: var(--gold); /* Gold link color */
+    font-size: 18px; /* Consistent font size */
+    font-weight: 500;
+    transition: color 0.3s ease; /* Smooth color transition */
+}
+
+.menu ul li a:hover {
+    color: var(--light-gold); /* Lighter gold on hover */
+}
+
+.menu-dropdown {
+    display: none; /* Hide menu by default */
+    position: absolute;
+    top: 60px; /* Adjust based on your header height */
+    left: 0;
+    right: 0;
+    background-color: var(--dark-black); /* Darker black for contrast */
+    padding: 15px; /* More padding for a spacious feel */
+    text-align: center;
+    border: 2px solid var(--gold); /* Gold outline for elegance */
+    border-radius: 8px; /* Rounded corners */
+}
+
+.menu-dropdown ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-dropdown ul li {
+    margin: 15px 0; /* Increased margin for spacing */
+}
+
+.menu-dropdown ul li a {
+    color: var(--gold); /* Gold link color */
+    font-size: 18px;
+    text-decoration: none;
+    transition: color 0.3s ease; /* Smooth color transition */
+}
+
+.menu-dropdown ul li a:hover {
+    color: var(--light-gold); /* Lighter gold on hover */
+}
+
+/* Media query for 640px and below */
+@media (max-width: 640px) {
+    .menu {
+        display: none; /* Hide the menu initially */
+    }
+
+    .menu-toggle {
+        display: block; /* Show the toggle button */
+    }
+
+    .menu-dropdown {
+        display: block; /* Show the dropdown when the menu is toggled */
+    }
+}
+
+
+
+
+
+body {
+    font-family: 'Playfair Display', serif; /* Elegant serif font */
+    background-color: var(--dark-black); /* Dark background for contrast */
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+    color: var(--white); /* Light text color for readability */
+    font-size: 18px;
+    line-height: 1.6; /* Improved line height for readability */
+}
+
+/* Default styles for #homeContent */
+#homeContent {
+    margin: 100px auto;
+    max-width: 1200px;
+    padding: 3%;
+    background-color: rgba(0, 0, 0, 0.9);
+    border-radius: 0.5%;
+    opacity: 0; /* Start hidden */
+    transform: translateY(20px); /* Initial position for animation */
+    animation: fadeInUp 0.8s forwards; /* Fade-in and slide-up animation */
+    animation-delay: 0.3s; /* Delay for effect */
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#para1 {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 30px;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.7);
+    background-color: rgba(26, 26, 26, 0.8);
+    transition: transform 0.3s ease;
+}
+
+#para1:hover {
+    transform: scale(1.02); /* Slight scale on hover */
+}
+
+.mypic {
+    max-width: 350px;
+    margin-right: 30px;
+    transition: transform 0.5s ease;
+    border: 3px solid gold;
+    border-radius: 10px;
+}
+
+.mypic:hover {
+    transform: rotate(3deg); /* Slight rotation on hover */
+}
+
+#para1contents {
+    transition: transform 0.5s ease;
+    color: var(--light-gold);
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+
+#para1 h2 {
+    font-family: 'Georgia', serif; /* Elegant font */
+    font-size: 2em; /* Larger for prominence */
+    margin-bottom: 10px;
+    color: gold;
+}
+
+#para1 p {
+    font-family: 'Arial', sans-serif; /* Clean font */
+    font-size: 1.1em; /* Increased size for readability */
+    line-height: 1.5; /* Improved spacing */
+}
+
+
+/* Improved previews section */
+#previews {
+    display: flex;
+    gap: 50px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.preview-item {
+    text-align: center;
+    background-color: var(--dark-black);
+    border: 1px solid var(--gold);
+    border-radius: 12px; /* More rounded for elegance */
+    padding: 20px; /* Increased padding for a spacious feel */
+    transition: transform 0.3s ease, background-color 0.3s ease; /* Smooth effects */
+    cursor: pointer; /* Change cursor to pointer on hover */
+}
+
+.preview-item:hover {
+    transform: scale(1.05); /* Scale entire item on hover */
+    background-color: var(--gold); /* Change background on hover */
+}
+
+#previews img {
+    width: 250px; /* Adjusted size for a more balanced look */
+    height: auto;
+    border-radius: 8px; /* Slight rounding for images */
+    transition: transform 0.3s ease; /* Smooth image effect */
+}
+
+.preview-item p {
+    margin-top: 15px; /* More space between image and text */
+    font-size: 18px; /* Slightly larger for emphasis */
+    color: gold; /* White text for contrast */
+}
+
+.preview-item:hover p {
+    color: var(--dark-black); /* Change text color on hover */
+}
+
+/* Media query for 640px and below */
+@media (max-width: 640px) {
+    #homeContent {
+        margin: 20px; /* Adjust margin for smaller screens */
+    }
+
+    #para1 {
+        flex-direction: column; /* Stack the image and text vertically */
+        align-items: center; /* Center align items */
+    }
+
+    .mypic {
+        max-width: 100%; /* Ensure image fits within the container */
+        margin-bottom: 20px; /* Space between image and text */
+        order: -1; /* Move the image to the top */
+    }
+
+    #para1contents {
+        text-align: center; /* Center text content */
+    }
+}
+
+
+
+
+/* Styling for the About section heading */
+#aboutContent {
+    padding: 60px;
+    background-color: var(--dark-black);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    color: var(--white);
+    position: relative;
+    overflow: hidden; /* Prevent overflow for animations */
+}
+#aboutContent::after {
+    content: "";
+    display: block;
+    height: 4px; /* Height of the separator */
+    background-color: var(--gold); /* Gold separator */
+    margin-top: 20px; /* Space above separator */
+    border-radius: 2px; /* Rounded edges for elegance */
+}
+
+#aboutContent h2 {
+    text-align: center;
+    padding-bottom: 15px;
+    margin: 40px 0;
+    font-size: 32px;
+    color: var(--gold);
+    position: relative;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); /* Subtle shadow */
+}
+
+#aboutContent h2::after {
+    width: 400px;
+    margin: 8px auto 0;
+}
+
+.intro {
+    line-height: 1.6;
+    color: var(--light-gold);
+    margin: 20px 0;
+    font-size: 18px;
+    text-align: justify;
+    padding: 0 20px;
+    opacity: 0; /* Start hidden for animation */
+    animation: fadeIn 1s forwards; /* Fade-in effect */
+    animation-delay: 0.5s; /* Delay for intro */
+}
+
+
+
+
+
+
+.educationContainer {
+    display: flex;
+    flex-wrap: nowrap; /* Prevent wrapping */
+    gap: 30px; /* Increased gap for spaciousness */
+    margin-top: 40px;
+}
+
+.educationEntry {
+    flex: 0 1 calc(33.33% - 30px);
+    background-color: #3c3c3c;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0; /* Start hidden */
+    animation: slideIn 0.5s forwards; /* Slide-in effect */
+}
+
+.educationEntry:nth-child(1) { animation-delay: 0.2s; }
+.educationEntry:nth-child(2) { animation-delay: 0.4s; }
+.educationEntry:nth-child(3) { animation-delay: 0.6s; }
+.educationEntry:nth-child(4) { animation-delay: 0.8s; }
+.educationEntry:nth-child(5) { animation-delay: 1s; }
+
+
+.educationEntry:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.6);
+}
+
+.educationEntry h4 {
+    color: var(--gold);
+    font-size: 20px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 5px;
+}
+
+.educationLevel {
+    font-weight: bold; /* Make the education level bold */
+    margin: 10px 0; /* Space above and below the level */
+}
+
+.educationDetails {
+    font-size: 14px; /* Slightly smaller for details */
+    color: #ccc; /* Lighter color for details */
+    margin: 5px 0; /* Space above and below the details */
+}
+
+.educationEntry p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+.educationEntry ul {
+    padding-left: 20px;
+    list-style-type: disc;
+}
+
+.educationEntry ul li {
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: var(--white);
+}
+
+
+.skillsSection {
+    margin-top: 40px; /* Spacing before skills section */
+}
+
+.skillsSection h3 {
+    color: var(--gold);
+    font-size: 24px; /* Adjusted for emphasis */
+    margin-bottom: 15px;
+}
+
+.skillsList {
+    list-style: none;
+    padding: 0;
+}
+
+.skillsList li {
+    background: linear-gradient(to right, rgba(155, 155, 155, 0.8), rgba(240, 240, 240, 0.8));
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out, background-color 0.3s ease;
+}
+
+.skillsList li:hover {
+    transform: scale(1.05); /* Slightly grow on hover */
+    background: var(--gold); /* Change background on hover */
+    color: var(--dark-black); /* Change text color on hover */
+}
+
+/* Styling for the Skills and Competencies section */
+.skillsSection {
+
+    padding: 20px; /* Add padding for a comfortable layout */
+    border-radius: 8px; /* Rounded corners for a modern look */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+
+/* Styling for the skills list */
+.skillsList {
+    list-style: none; /* Remove default bullet points */
+    padding-left: 0; /* Remove default padding */
+    display: flex; /* Use flexbox for layout */
+    flex-wrap: wrap; /* Wrap items onto multiple lines */
+    justify-content: space-around; /* Evenly distribute items */
+}
+
+.skillsList li {
+    text-align: center;
+    font-size: 18px; /* Larger font size for readability */
+    color: #333; /* Darker color for better contrast */
+    margin-bottom: 10px; /* Space between items */
+    flex: 0 1 45%; /* Make items take up 45% of the width on large screens */
+    margin: 10px 0; /* Add vertical margin */
+    background: linear-gradient(to right, rgba(155, 155, 155, 0.8), rgba(240, 240, 240, 0.8));
+    padding: 10px; /* Padding inside list items */
+    border-radius: 5px; /* Rounded corners for list items */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    transition: transform 0.2s ease-in-out; /* Animation for hover effect */
+}
+
+.skillsList li:hover {
+    transform: translateY(-5px); /* Lift the item slightly on hover */
+}
+
+
+/* Animation keyframes */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Responsive design: stack entries vertically on smaller screens */
+@media (max-width: 768px) {
+    .educationEntry {
+        flex: 1 1 100%; /* Stacks the columns on smaller screens */
+    }
+}
+
+
+
+
+
+
+
+/* Experience na part */
+#experienceContent {
+    padding: 40px; /* Increased padding for spaciousness */
+    background: var(--dark-black); /* Dark background for contrast */
+    border-radius: 12px; /* Rounded corners for a modern look */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); /* Enhanced shadow for depth */
+    margin: 40px auto; /* Increased margin for better spacing */
+    max-width: 800px; /* Constrain width for better readability */
+    color: var(--light-gold); /* Light text color for readability */
+    position: relative; /* Positioning for pseudo-elements */
+    overflow: hidden; /* Hide overflow for immersive effects */
+}
+
+#experienceContent h2 {
+    color: var(--gold); /* Gold color for heading */
+    font-family: 'Roboto', sans-serif; /* Modern font */
+    text-align: center; /* Center the heading */
+    margin-bottom: 30px; /* Space below heading */
+    font-size: 36px; /* Larger font size for emphasis */
+    position: relative; /* Positioning for underline effect */
+}
+
+#experienceContent h2::after {
+    content: '';
+    display: block;
+    width: 50%;
+    height: 4px;
+    background: var(--gold);
+    margin: 10px auto 0; /* Centered underline */
+    border-radius: 2px;
+    transition: transform 0.3s; /* Smooth transition */
+}
+
+#experienceContent h2:hover::after {
+    transform: scaleX(1.1); /* Slightly scale on hover */
+}
+
+.experienceEntry {
+    background: #3c3f41; /* Slightly lighter background for entries */
+    border-radius: 10px; /* Rounded corners for entries */
+    padding: 20px; /* Increased padding for better spacing */
+    margin-bottom: 20px; /* More space between entries */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease; /* Smooth transitions */
+    position: relative; /* For pseudo-elements */
+}
+
+.experienceEntry::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 215, 0, 0.1); /* Gold overlay effect */
+    opacity: 0;
+    transition: opacity 0.3s ease; /* Smooth transition for overlay */
+    border-radius: 10px; /* Match entry corners */
+}
+
+.experienceEntry:hover::before {
+    opacity: 1; /* Show overlay on hover */
+}
+
+.experienceEntry:hover {
+    transform: translateY(-3px); /* Slight upward movement on hover */
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4); /* Deeper shadow on hover */
+}
+
+.experienceEntry h3 {
+    color: var(--gold); /* Gold color for headings */
+    margin-top: 0; /* Remove top margin for better spacing */
+    font-size: 24px; /* Slightly larger heading */
+    position: relative; /* For underline effect */
+}
+
+.experienceEntry h3::after {
+    content: '';
+    display: block;
+    width: 40%;
+    height: 2px;
+    background: var(--gold);
+    margin: 5px 0; /* Space below heading */
+    transition: transform 0.3s; /* Smooth transition */
+}
+
+.experienceEntry h3:hover::after {
+    transform: scaleX(1.1); /* Scale on hover */
+}
+
+.experienceEntry p {
+    line-height: 1.8; /* Improved readability with line height */
+    color: light var(--light-gold); /* Lighter text color */
+    margin: 10px 0; /* Added margin for spacing */
+}
+
+.experienceEntry strong {
+    color: var(--gold); /* Highlight key information in gold */
+}
+
+/* Animation for entries */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.experienceEntry {
+    animation: slideIn 0.5s ease-out; /* Animate entries */
+}
+
+
+
+
+
+
+
+
+
+
+/* 
+Project na na part:
+*/
+#projectsContent {
+    padding: 40px; /* Increased padding for spaciousness */
+    border-radius: 12px; /* Rounded corners for the section */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); /* Subtle shadow for the section */
+    margin: 40px auto; /* Center the section horizontally */
+    max-width: 900px; /* Constrain maximum width */
+    background: var(--dark-black); /* Dark background for the section */
+    color: var(--light-gold); /* Light text color for readability */
+}
+
+#projectsContent h2 {
+    color: var(--gold); /* Gold color for heading */
+    font-family: 'Roboto', sans-serif; /* Modern font */
+    text-align: center; /* Center the heading */
+    margin-bottom: 20px; /* Space below heading */
+    font-size: 36px; /* Larger font size for emphasis */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); /* Subtle shadow */
+}
+
+#projcontent {
+    text-align: center; /* Center-aligned paragraph */
+    margin-bottom: 30px; /* Space below paragraph */
+    font-size: 18px; /* Slightly larger font size */
+    color: var(--light-gold); /* Consistent color */
+}
+
+.projectEntry {
+    display: flex; /* Flexbox layout for image and details */
+    align-items: stretch; /* Stretch items to fill the container height */
+    margin-bottom: 30px; /* Space between project entries */
+    background: #3c3f41; /* Slightly lighter background for each project entry */
+    border-radius: 10px; /* Rounded corners for each entry */
+    overflow: hidden; /* Prevent content overflow */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    transition: box-shadow 0.3s ease, transform 0.3s ease; /* Smooth transition for hover effects */
+}
+
+.projectEntry:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* Enhanced shadow on hover */
+    transform: translateY(-5px); /* Slight lift effect on hover */
+}
+
+.projectImage {
+    flex: 1; /* Flex grow */
+    position: relative; /* Positioning for overlay */
+    overflow: hidden; /* Prevent overflow */
+}
+
+.projectImage img {
+    width: 100%; /* Ensure the image fills the container width */
+    height: 100%; /* Set height to fill the container */
+    object-fit: cover; /* Cover the container without distorting the image */
+    transition: transform 0.3s ease; /* Smooth transition for image */
+}
+
+.projectImage:hover img {
+    transform: scale(1.05); /* Slight zoom effect on hover */
+}
+
+.projectDetails {
+    flex: 2; /* Flex grow */
+    padding: 20px; /* Padding inside details */
+    display: flex; /* Flex layout */
+    flex-direction: column; /* Arrange items in a column */
+    justify-content: space-between; /* Space out items */
+}
+
+.projectDetails h3 {
+    font-size: 24px; /* Font size for the project title */
+    color: var(--gold); /* Gold color for the project title */
+    margin: 0 0 10px 0; /* Remove top margin, space below the title */
+    text-align: left; /* Left-align the heading */
+}
+
+.projectDetails p {
+    font-size: 16px; /* Font size for the text */
+    color: #ddd; /* Light color for the text */
+    margin: 5px 0; /* Space above and below each paragraph */
+    line-height: 1.5; /* Improve readability */
+}
+
+.projectDetails strong {
+    color: var(--gold); /* Highlight key information in gold */
+}
+
+/* Animation for entries */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.projectEntry {
+    animation: slideIn 0.5s ease-out; /* Animate entries */
+}
+
+
+
+
+
+footer {
+    background-color: var(--dark-black); /* Dark background */
+    color: var(--light-gold); /* Light text for contrast */
+    padding: 40px 20px; /* Padding around content */
+    text-align: center; /* Centered text */
+    font-size: 16px; /* Font size */
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border */
+    margin-top: 20px; /* Space above the footer */
+}
+
+.footer-container {
+    display: flex; /* Flexbox layout */
+    flex-wrap: wrap; /* Wrap items on smaller screens */
+    justify-content: space-between; /* Space out sections */
+    max-width: 1200px; /* Maximum width */
+    margin: 0 auto; /* Center content */
+}
+
+.footer-about {
+    flex: 1; /* Flex grow */
+    padding: 10px; /* Padding inside section */
+}
+
+.footer-contact {
+    flex: 1; /* Flex grow */
+    padding: 10px; /* Padding inside section */
+}
+
+.footer-contact h4,
+.footer-social h4 {
+    margin-top: 0; /* Remove top margin */
+    margin-bottom: 10px; /* Space below heading */
+    font-size: 18px; /* Font size for headings */
+    color: var(--gold); /* Gold color for headings */
+    border-bottom: 1px solid var(--light-gold); /* Elegant bottom border */
+    padding-bottom: 5px; /* Space between heading and content */
+}
+
+.footer-contact p {
+    margin: 5px 0; /* Space between paragraphs */
+}
+
+.footer-contact a,
+.footer-social a {
+    color: var(--light-gold); /* Link color */
+    text-decoration: none; /* Remove underline */
+    transition: color 0.3s ease; /* Smooth transition */
+}
+
+.footer-contact a:hover,
+.footer-social a:hover {
+    color: var(--gold); /* Change color on hover */
+    text-decoration: underline; /* Underline on hover */
+}
+
+.footer-social {
+    flex: 1; /* Flex grow */
+    padding: 10px; /* Padding inside section */
+}
+
+.social-links {
+    display: flex; /* Flexbox for social links */
+    justify-content: center; /* Center the icons */
+    gap: 20px; /* Space between icons */
+}
+
+.social-links img {
+    width: 30px; /* Size of icons */
+    height: 30px; /* Size of icons */
+    transition: transform 0.3s ease; /* Smooth scaling effect */
+}
+
+.social-links img:hover {
+    transform: scale(1.1); /* Enlarge on hover */
+}
+
+
+/*Ang transition na effect */
+/* .contentSection {
+    margin-bottom: 40px;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+} */

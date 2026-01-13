@@ -1,0 +1,23 @@
+body{
+    gap: -100px;
+}
+header {    
+    text-align: center;
+    background-color: grey;
+}
+
+#States{
+    text-align: center;
+    background-color: black;
+}
+
+#Contents{
+    background-color: black;
+    color: white;
+}
+
+footer{
+    text-align: center;
+    background-color: grey;
+    color: white;
+}
